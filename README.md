@@ -45,6 +45,10 @@ assistant, and customers just dial the number they already know.
 **Not in this version yet:** changing an order's items or day in the app (such requests are recorded
 for a person, who can cancel and take it again), payments, recipes and ingredient planning.
 
+**Waiting for the owner's decision:** a phone number next to the browser call, a maximum per order
+and approval of large orders, and what to build after that —
+[questions for the bakery owner](docs/owner-questions.md).
+
 ## Part 2 — Try it in three minutes
 
 |                 | Link                                       | Access                                  |
