@@ -290,11 +290,18 @@ Each is one line here and a full record with the rejected options in [`docs/adr/
   repeated voice eval yet.
 - **The evals found real defects, which were then fixed and re-measured** (research R25): the model
   wrote the year 2025 into a pickup date (2/5 → 5/5 after making the day an enumeration), and after a
-  manipulation attempt it forgot the name already given (1/5 → 4/5). Baseline today: **115/120 text
-  trials (96%, 95% CI 91–98%)**.
+  manipulation attempt it forgot the name already given (1/5 → 4/5 → **5/5** after the prompt change
+  in research R45).
 - **A regression gate in CI** blocks a change to the agent when an order-saving case drops below 5/5;
-  removing the calendar from the prompt makes it fail, which is how the gate itself was tested. It is
-  **red today on purpose**: one case (d05, 4/5) is an open defect, not hidden.
+  removing the calendar from the prompt makes it fail, which is how the gate itself was tested. The
+  gate covers 19 cases (11 customer, 8 staff). **Last run, 2026-11-26: 95/95 trials, green**, d05
+  included.
+- **What is still open.** The stored baseline is the first one (2026-11-24, 115/120 text trials,
+  96%, 95% CI 91–98%): the two full runs after the fix had every gate case at 5/5, but the provider
+  answered 503 "high demand" on some trials, so no new baseline was recorded (T153). One case outside
+  the gate is weak: d06 ("chci to, co minule" twice) should offer a callback and mostly does not.
+  Five trials per case give a wide interval (5/5 means 57–100%), so the numbers show that nothing
+  regressed, not that the agent is right 99% of the time.
 - **Every call is a trace** in Langfuse with each tool call, tokens, cost and the prompt version;
   measured on the first calls: about **0.04 USD per minute** of call on a paid tier.
 
